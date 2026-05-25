@@ -6,7 +6,7 @@
     <title>Cadastro de Cliente - Dashboard</title>
     <link href="dist/output.css" rel="stylesheet"/>
 </head>
-<body class="bg-gray-100 flex h-screen overflow-hidden">
+<body class="bg-gray-100 flex h-screen overflow-hidden font-sans">
 
     <aside class="w-64 bg-gray-900 text-gray-100 flex-shrink-0 flex flex-col
                   fixed inset-y-0 left-0 z-20 
@@ -22,24 +22,24 @@
 
         <nav class="flex-1 overflow-y-auto p-4 space-y-2">
             
-            <a href="landpage.html" class="flex items-center p-3 rounded-lg hover:bg-gray-700 transition duration-150 ease-in-out text-white font-medium">
+            <a href="landpage.html" class="flex items-center p-3 rounded-lg hover:bg-gray-700 transition duration-150 ease-in-out text-gray-300 font-medium">
                 <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
                 Início
             </a>
 
-            <div class="menu-item">
-                <button class="menu-btn w-full flex justify-between items-center p-3 rounded-lg hover:bg-gray-700 transition duration-150 ease-in-out text-gray-300 font-medium" aria-expanded="false" aria-controls="submenu-1">
+            <div class="menu-item active-menu">
+                <button class="menu-btn w-full flex justify-between items-center p-3 rounded-lg bg-gray-700 text-white font-medium" aria-expanded="true" aria-controls="submenu-1">
                     <span class="flex items-center">
                         <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                         Usuários
                     </span>
-                    <svg class="w-4 h-4 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    <svg class="w-4 h-4 transition-transform duration-300 rotate-180" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
                 </button>
-                <div id="submenu-1" class="submenu-content hidden ml-6 mt-1 space-y-1 pb-2 text-gray-400">
+                <div id="submenu-1" class="submenu-content ml-6 mt-1 space-y-1 pb-2 text-gray-400 block">
                     <a href="usuarios.html" class="block p-2 rounded-lg hover:bg-gray-800 transition duration-150 ease-in-out">
                         Gerenciar
                     </a>
-                    <a href="cadastrousuario.html" class="block p-2 rounded-lg hover:bg-gray-800 transition duration-150 ease-in-out">
+                    <a href="cadastrousuario.html" class="block p-2 rounded-lg bg-gray-800 text-white transition duration-150 ease-in-out font-semibold">
                         Adicionar Novo
                     </a>
                 </div>
@@ -109,172 +109,173 @@
 
     <div class="flex flex-col flex-1 overflow-hidden">
         
-        <header class="h-16 flex items-center justify-between bg-white shadow-md px-6 flex-shrink-0">
+        <header class="h-16 flex items-center justify-between bg-white shadow-md px-6 flex-shrink-0 z-10">
             <button class="text-gray-500 hover:text-gray-700 lg:hidden" id="menu-toggle">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
             </button>
             <h2 class="text-xl font-semibold text-gray-800 hidden lg:block">Formulário de Cadastro</h2>
             <div class="flex items-center space-x-4">
                 <span class="text-gray-600">Olá, Rafael!</span>
-                <a href="#" class="text-sm text-red-500 hover:text-red-700">Sair</a>
+                <a href="#" class="text-sm text-red-500 hover:text-red-700 font-medium">Sair</a>
             </div>
         </header>
 
-        <main class="">
-            <div class="">
-                <h3 class="">Cadastro de Cliente</h3>
-            
-                <form id="form-cadastro" class="">
-                    
-                    <div class="">
-                        <h4 class="">Informações Pessoais</h4>
-
-                        <div class="">
-                            <div class="">
-                                <label for="nome" class="">Nome completo</label>
-                                <input type="text" id="nome" name="nome" required autocomplete="name" placeholder="Ex.: João Silva"
-                                    class="">
-                            </div>
-
-                            <div class="">
-                                <label for="cpf" class="">CPF</label>
-                                <input type="number" id="cpf" name="cpf" inputmode="numeric" pattern="\d{11}" title="Digite 11 números" placeholder="Somente números" required
-                                    class="">
-                            </div>
-                        </div>
-
-                        <div class="">
-                            <div class="">
-                                <label for="nascimento" class="">Data de nascimento</label>
-                                <input type="date" id="nascimento" name="nascimento" required
-                                    class="">
-                            </div>
-
-                            <div class="">
-                                <label class="">Gênero</label>
-                                <div class="">
-                                    <label class="">
-                                        <input type="radio" name="genero" value="M" class=""> 
-                                        <span class="">Masculino</span>
-                                    </label>
-                                    <label class="inline-flex items-center text-gray-600">
-                                        <input type="radio" name="genero" value="F" class=""> 
-                                        <span class="">Feminino</span>
-                                    </label>
-                                    <label class="">
-                                        <input type="radio" name="genero" value="N" class=""> 
-                                        <span class="">Prefiro não informar</span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="">
-                        <h4 class="">Contato</h4>
-
-                        <div class="">
-                            <div class="">
-                                <label for="email" class="">E-mail</label>
-                                <input type="email" id="email" name="email" required autocomplete="email" placeholder="exemplo@email.com"
-                                    class="">
-                            </div>
-
-                            <div class="">
-                                <label for="telefone" class="block text-sm font-medium text-gray-700 mb-1">Telefone</label>
-                                <input type="tel" id="telefone" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-0000"
-                                    class="">
-                            </div>
-                        </div>
-
-                        <div class="">
-                            <label class="">Preferência de contato</label>
-                            <div class="">
-                                <label class="">
-                                    <input type="checkbox" name="contato" value="email" class=""> 
-                                    <span class="ml-2">E-mail</span>
-                                </label>
-                                <label class="inline-flex items-center text-gray-600">
-                                    <input type="checkbox" name="contato" value="telefone" class=""> 
-                                    <span class="ml-2">Telefone</span>
-                                </label>
-                                <label class="inline-flex items-center text-gray-600">
-                                    <input type="checkbox" name="contato" value="whatsapp" class=""> 
-                                    <span class="ml-2">WhatsApp</span>
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="">
-                        <h4 class="">Endereço</h4>
-
-                        <div class="">
-                            <div class="">
-                                <label for="cep" class="">CEP</label>
-                                <input type="number" id="cep" placeholder="Digite o CEP (ex: 01001000)"
-                                    class="">
-                            </div>
-                            <div class="">
-                                <button type="button" onclick="consultarCEP()"
-                                    class="">
-                                    Buscar
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="">
-                            <div class="">
-                                <label for="numero" class="">Número</label>
-                                <input type="text" id="numero" name="numero" placeholder="Ex.: 123"
-                                    class="">
-                            </div>
-                            </div>
-
-                        <div id="resultado" class=""></div>
-                        <div id="mapa" class=""></div>
-                    </div>
-
-                    <div class="">
-                        <h4 class="">Dados Comerciais</h4>
-
-                        <div class="">
-                            <div class="">
-                                <label for="renda" class="">Renda mensal (R$)</label>
-                                <input type="number" id="renda" name="renda" step="0.01" placeholder="0,00"
-                                    class="">
-                            </div>
-
-                            <div class="">
-                                <label for="dependentes" class="">Número de dependentes</label>
-                                <input type="number" id="dependentes" name="dependentes" min="0" value="0"
-                                    class="">
-                            </div>
-
-                            <div class="">
-                                <label for="categoria" class="">Categoria de interesse</label>
-                                <select id="categoria" name="categoria"
-                                    class="">
-                                    <option value="">Selecione</option>
-                                    <option>Eletrônicos</option>
-                                    <option>Livros</option>
-                                    <option>Casa</option>
-                                    <option>Moda</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="">
-                        <button type="reset" class="">
-                            Limpar
-                        </button>
-                        <button type="submit" class="">
-                            Salvar cadastro
-                        </button>
-                    </div>
-                </form>
+        <main class="flex-1 overflow-y-auto p-6 bg-gray-100">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Cadastro de Cliente</h3>
+                <p class="text-gray-600">Preencha as informações para registrar um novo cliente no sistema.</p>
             </div>
+            
+            <form id="form-cadastro" class="space-y-6 max-w-4xl">
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h4 class="text-lg font-bold text-gray-700 mb-4 border-b border-gray-100 pb-2">Informações Pessoais</h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label for="nome" class="block text-sm font-medium text-gray-700 mb-1">Nome completo</label>
+                            <input type="text" id="nome" name="nome" required autocomplete="name" placeholder="Ex.: João Silva"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition duration-150">
+                        </div>
+
+                        <div>
+                            <label for="cpf" class="block text-sm font-medium text-gray-700 mb-1">CPF</label>
+                            <input type="number" id="cpf" name="cpf" inputmode="numeric" pattern="\d{11}" title="Digite 11 números" placeholder="Somente números" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition duration-150">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="nascimento" class="block text-sm font-medium text-gray-700 mb-1">Data de nascimento</label>
+                            <input type="date" id="nascimento" name="nascimento" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition duration-150">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Gênero</label>
+                            <div class="flex flex-wrap gap-4 pt-1">
+                                <label class="inline-flex items-center text-gray-600 cursor-pointer">
+                                    <input type="radio" name="genero" value="M" class="w-4 h-4 text-primary focus:ring-primary border-gray-300"> 
+                                    <span class="ml-2 text-sm">Masculino</span>
+                                </label>
+                                <label class="inline-flex items-center text-gray-600 cursor-pointer">
+                                    <input type="radio" name="genero" value="F" class="w-4 h-4 text-primary focus:ring-primary border-gray-300"> 
+                                    <span class="ml-2 text-sm">Feminino</span>
+                                </label>
+                                <label class="inline-flex items-center text-gray-600 cursor-pointer">
+                                    <input type="radio" name="genero" value="N" class="w-4 h-4 text-primary focus:ring-primary border-gray-300"> 
+                                    <span class="ml-2 text-sm">Prefiro não informar</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h4 class="text-lg font-bold text-gray-700 mb-4 border-b border-gray-100 pb-2">Contato</h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                            <input type="email" id="email" name="email" required autocomplete="email" placeholder="exemplo@email.com"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition duration-150">
+                        </div>
+
+                        <div>
+                            <label for="telefone" class="block text-sm font-medium text-gray-700 mb-1">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-0000"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition duration-150">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Preferência de contato</label>
+                        <div class="flex flex-wrap gap-6 pt-1">
+                            <label class="inline-flex items-center text-gray-600 cursor-pointer">
+                                <input type="checkbox" name="contato" value="email" class="w-4 h-4 text-primary focus:ring-primary border-gray-300 rounded"> 
+                                <span class="ml-2 text-sm">E-mail</span>
+                            </label>
+                            <label class="inline-flex items-center text-gray-600 cursor-pointer">
+                                <input type="checkbox" name="contato" value="telefone" class="w-4 h-4 text-primary focus:ring-primary border-gray-300 rounded"> 
+                                <span class="ml-2 text-sm">Telefone</span>
+                            </label>
+                            <label class="inline-flex items-center text-gray-600 cursor-pointer">
+                                <input type="checkbox" name="contato" value="whatsapp" class="w-4 h-4 text-primary focus:ring-primary border-gray-300 rounded"> 
+                                <span class="ml-2 text-sm">WhatsApp</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h4 class="text-lg font-bold text-gray-700 mb-4 border-b border-gray-100 pb-2">Endereço</h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 items-end">
+                        <div class="md:col-span-2">
+                            <label for="cep" class="block text-sm font-medium text-gray-700 mb-1">CEP</label>
+                            <input type="number" id="cep" placeholder="Digite o CEP (ex: 01001000)"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition duration-150">
+                        </div>
+                        <div>
+                            <button type="button" onclick="consultarCEP()"
+                                class="w-full bg-gray-800 text-white font-medium px-4 py-2 rounded-lg hover:bg-gray-700 transition duration-150 ease-in-out shadow-sm">
+                                Buscar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-1">
+                            <label for="numero" class="block text-sm font-medium text-gray-700 mb-1">Número</label>
+                            <input type="text" id="numero" name="numero" placeholder="Ex.: 123"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition duration-150">
+                        </div>
+                    </div>
+
+                    <div id="resultado" class="mt-4 text-sm text-gray-600"></div>
+                    <div id="mapa" class="mt-4 rounded-lg overflow-hidden border border-gray-200"></div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h4 class="text-lg font-bold text-gray-700 mb-4 border-b border-gray-100 pb-2">Dados Comerciais</h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="renda" class="block text-sm font-medium text-gray-700 mb-1">Renda mensal (R$)</label>
+                            <input type="number" id="renda" name="renda" step="0.01" placeholder="0,00"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition duration-150">
+                        </div>
+
+                        <div>
+                            <label for="dependentes" class="block text-sm font-medium text-gray-700 mb-1">Número de dependentes</label>
+                            <input type="number" id="dependentes" name="dependentes" min="0" value="0"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition duration-150">
+                        </div>
+
+                        <div>
+                            <label for="categoria" class="block text-sm font-medium text-gray-700 mb-1">Categoria de interesse</label>
+                            <select id="categoria" name="categoria"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition duration-150">
+                                <option value="">Selecione</option>
+                                <option>Eletrônicos</option>
+                                <option>Livros</option>
+                                <option>Casa</option>
+                                <option>Moda</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end space-x-4 pt-2">
+                    <button type="reset" class="px-5 py-2 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition duration-150 ease-in-out">
+                        Limpar
+                    </button>
+                    <button type="submit" class="px-5 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition duration-150 ease-in-out shadow-sm">
+                        Salvar cadastro
+                    </button>
+                </div>
+            </form>
         </main>
     </div>    
 </body>
